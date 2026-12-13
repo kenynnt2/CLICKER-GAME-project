@@ -1,0 +1,108 @@
+//as i realised visuals are only possible to make with html? but i asked ai to keep it javascript and it showed me this. and it works thankfully
+document.body.innerHTML = "";
+
+let score = 0;
+let pointsPerClick = 1;
+let clickUpgraded = false;
+
+//UI; I learned all this with AI, in order not to use html i learned this(painful) method
+document.body.style.fontFamily = "sans-serif";
+document.body.style.textAlign = "center";
+document.body.style.marginTop = "40px";
+document.body.style.backgroundColor = "#f0f8ff";
+document.body.style.transition = "background-color 0.4s ease";
+
+const title = document.createElement("h1");
+title.textContent = "Lamb Clicker";
+document.body.appendChild(title);
+
+const scoreHeader = document.createElement("h2");
+scoreHeader.textContent = "Points: 0";
+document.body.appendChild(scoreHeader);
+
+const ppcText = document.createElement("p");
+ppcText.textContent = "Points per click: 1";
+document.body.appendChild(ppcText);
+
+// Main Lamb Button
+const lambBtn = document.createElement("button");
+lambBtn.textContent = "🐑";
+lambBtn.style.fontSize = "80px";
+lambBtn.style.background = "white";
+lambBtn.style.border = "4px solid #333";
+lambBtn.style.borderRadius = "20px";
+lambBtn.style.padding = "20px 40px";
+lambBtn.style.cursor = "pointer";
+document.body.appendChild(lambBtn);
+
+// Status Message 
+const statusMsg = document.createElement("p");
+statusMsg.textContent = "Click the lamb to earn points!";
+statusMsg.style.color = "#444";
+statusMsg.style.fontWeight = "bold";
+statusMsg.style.minHeight = "20px";
+statusMsg.style.marginTop = "15px";
+document.body.appendChild(statusMsg);
+
+// Shop Container
+const shopDiv = document.createElement("div");
+shopDiv.style.marginTop = "20px";
+shopDiv.style.display = "flex";
+shopDiv.style.flexWrap = "wrap";
+shopDiv.style.justifyContent = "center";
+shopDiv.style.gap = "12px";
+document.body.appendChild(shopDiv);
+
+// Helper function to create upgrade buttons
+function createUpgradeButton(text) {
+  const btn = document.createElement("button");
+  btn.textContent = text;
+  btn.style.padding = "12px 18px";
+  btn.style.fontSize = "15px";
+  btn.style.cursor = "pointer";
+  btn.style.border = "2px solid #333";
+  btn.style.borderRadius = "8px";
+  btn.style.backgroundColor = "#fff";
+  shopDiv.appendChild(btn);
+  return btn;
+}
+
+const upgradeClickBtn = createUpgradeButton("Golden Clover (+1 pt/click) - Cost: 10");
+
+function updateDisplay() {
+  scoreHeader.textContent = `Points: ${score}`;
+  ppcText.textContent = `Points per click: ${pointsPerClick}`;
+}
+
+function showMessage(text, isError = false) {
+  statusMsg.textContent = text;
+}
+
+function markAsBought(button, newText) {
+  button.textContent = newText;
+  button.disabled = true;
+  button.style.backgroundColor = "#ccc";
+  button.style.color = "#666";
+  button.style.cursor = "not-allowed";
+  button.style.borderColor = "#999";
+}
+
+lambBtn.addEventListener("click", () => {
+  score += pointsPerClick;
+  updateDisplay();
+});
+
+
+upgradeClickBtn.addEventListener("click", () => {
+  const cost = 10;
+  if (score >= cost && !clickUpgraded) {
+    score -= cost;
+    pointsPerClick += 1;
+    clickUpgraded = true;
+    markAsBought(upgradeClickBtn, "Golden Clover (BOUGHT)");
+    showMessage("Upgraded! You now earn +2 points per click.");
+    updateDisplay();
+  } else {
+    showMessage(`Not enough points! You need ${cost} points.`, true);
+  }
+});
